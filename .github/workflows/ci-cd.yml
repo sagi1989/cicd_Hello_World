@@ -1,0 +1,20 @@
+name: Print File Content CI/CD
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  print-file:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Print hello_world.txt
+        run: |
+          test -f hello_world.txt || { echo "hello_world.txt not found"; exit 1; }
+          echo "=== File content start ==="
+          cat hello_world.txt
+          echo "=== File content end ==="
